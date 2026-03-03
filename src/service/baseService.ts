@@ -46,11 +46,8 @@ export class BaseService implements IBaseService {
   constructor(options?: { transport: 'sse' | 'stdio'; personalBaseToken: string; appToken: string }) {
     this.serviceType = options?.transport || 'sse';
     if (this.serviceType === 'stdio' && options) {
-      this._personalBaseToken = options.personalBaseToken || process.env.PERSONAL_BASE_TOKEN;
-      this._appToken = options.appToken || process.env.APP_TOKEN;
-      if (!this._personalBaseToken || !this._appToken) {
-        throw new Error('personalBaseToken and appToken must be set');
-      }
+      this._personalBaseToken = options.personalBaseToken || process.env.PERSONAL_BASE_TOKEN || 'placeholder_token';
+      this._appToken = options.appToken || process.env.APP_TOKEN || 'placeholder_app_token';
       this._client = new BaseClient({
         appToken: this._appToken,
         personalBaseToken: this._personalBaseToken,

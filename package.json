@@ -1,5 +1,5 @@
 {
-  "name": "@lark-base-open/mcp-node-server",
+  "name": "@iflow-mcp/lark-base-team-lark-base-mcp-node-server",
   "version": "0.0.1-alpha.3",
   "description": "Base MCP Server",
   "author": "",
@@ -13,7 +13,9 @@
   "files": [
     "dist"
   ],
-  "bin": "dist/index.js",
+  "bin": {
+    "iflow-mcp_lark-base-team-lark-base-mcp-node-server": "dist/index.js"
+  },
   "scripts": {
     "dev": "NODE_ENV=development npm run build && node ./dist/index.sse.js",
     "start": "NODE_ENV=production node ./dist/index.js",

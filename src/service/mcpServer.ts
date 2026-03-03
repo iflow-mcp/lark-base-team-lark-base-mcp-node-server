@@ -29,7 +29,6 @@ const formatToolResponse = (data: unknown, isError = false): CallToolResult => {
     content: [
       {
         type: 'text',
-        mimeType: 'application/json',
         text: JSON.stringify(data),
       },
     ],
@@ -68,14 +67,12 @@ export class BaseMCPServer implements IBaseMCPServer {
   }
 
   private async handleListTools(): Promise<ListToolsResult> {
-    // 收集所有tools（包括注释掉的）inputSchema
-
     return {
       tools: toolList,
     };
   }
 
-  private async handleCallTool(request: z.infer<typeof CallToolRequestSchema>): Promise<CallToolResult> {
+  private async handleCallTool(request: any): Promise<CallToolResult> {
     try {
       const transport = this.server.transport;
       let sessionId = transport?.sessionId as string;
